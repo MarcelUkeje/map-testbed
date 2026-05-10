@@ -2,8 +2,9 @@
   import LeafletTest from './lib/LeafletTest.svelte';
   import MapboxTest from './lib/MapboxTest.svelte';
   import TerraTest from './lib/TerraTest.svelte';
+  import MapLibre from './lib/MapLibre.svelte';
 
-  let activeMap = 'leaflet'; // Default view
+  let activeMap = 'maplibre'; // Default view
 </script>
 
 <main>
@@ -11,6 +12,7 @@
     <button on:click={() => activeMap = 'leaflet'}>Leaflet + Geoman</button>
     <button on:click={() => activeMap = 'mapbox'}>MapLibre + GL Draw</button>
     <button on:click={() => activeMap = 'terra'}>Terra Draw</button>
+    <button on:click={() => activeMap = 'maplibre'}>MapLibre + Geoman</button>
   </div>
 
   <div class="map-container">
@@ -20,6 +22,8 @@
       <MapboxTest />
     {:else if activeMap === 'terra'}
       <TerraTest />
+    {:else if activeMap === 'maplibre'}
+      <MapLibre/>
     {/if}
   </div>
 </main>
